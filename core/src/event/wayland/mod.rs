@@ -1,3 +1,5 @@
+/// Input method events
+pub mod input_method;
 mod layer;
 mod output;
 mod overlap_notify;
@@ -52,4 +54,8 @@ pub enum Event {
     BlurEnabled,
     /// Settings of the panel an applet is embedded in
     PanelApplet(PanelAppletSettings),
+    /// Input method event
+    InputMethod(input_method::InputMethodEvent),
+    /// Input method keyboard event
+    InputMethodKeyboard(input_method::InputMethodKeyboardEvent),
 }
