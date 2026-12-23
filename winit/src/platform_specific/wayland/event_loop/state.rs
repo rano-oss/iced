@@ -1967,7 +1967,9 @@ impl SctkState {
                         self.pending_popup_position_mode = mode;
                         if let Some(popup) = self.input_method_popup.as_ref() {
                             if let Some(role) = popup.popup_role.as_ref() {
-                                role.set_popup_position_mode(mode);
+                                if role.version() >= 2 {
+                                    role.set_popup_position_mode(mode);
+                                }
                             }
                         }
                     }

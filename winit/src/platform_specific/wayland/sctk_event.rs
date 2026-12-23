@@ -1874,6 +1874,7 @@ impl SctkEvent {
                         false,
                         theme::Mode::None,
                         0,
+                        None,
                     );
                     // IM popup doesn't need a11y adapter — mark ready immediately
                     window.state.set_a11y_ready(true);
@@ -1907,12 +1908,10 @@ impl SctkEvent {
                 InputMethodPopupEventVariant::Done => {
                     if let Some(id) = surface_ids.remove(&surface.id()) {
                         if let Some(w) = window_manager.remove(id.inner()) {
-                            if clipboard
-                                .window_id()
-                                .is_some_and(|cid| w.raw.id() == cid)
-                            {
-                                *clipboard = Clipboard::unconnected();
-                            }
+                            clipboard.register_dnd_destination(
+                                DndSurface(Arc::new(Box::new(w.raw.clone()))),
+                                Vec::new(),
+                            );
                         }
                         _ = user_interfaces.remove(&id.inner());
                     }

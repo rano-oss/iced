@@ -61,7 +61,7 @@ impl InputMethodManager {
         globals: &GlobalList,
         queue_handle: &QueueHandle<SctkState>,
     ) -> Result<Self, BindError> {
-        let manager = match globals.bind(queue_handle, 1..=3, GlobalData) {
+        let manager = match globals.bind(queue_handle, 1..=4, GlobalData) {
             Ok(m) => m,
             Err(e) => {
                 log::warn!("InputMethodManager bind failed: {:?}", e);
@@ -237,9 +237,11 @@ impl Dispatch<XxInputMethodV1, InputMethod> for SctkState {
                                 {
                                     popup_state.popup_role =
                                         Some(popup_surface.clone());
-                                    popup_surface.set_popup_position_mode(
-                                        state.pending_popup_position_mode,
-                                    );
+                                    if popup_surface.version() >= 2 {
+                                        popup_surface.set_popup_position_mode(
+                                            state.pending_popup_position_mode,
+                                        );
+                                    }
                                 }
                             }
                         }
