@@ -8,6 +8,7 @@ use crate::Control;
 use crate::core::clipboard::Kind;
 use crate::core::clipboard::{DndSource, DynIconSurface};
 use log::trace;
+use raw_window_handle::HasWindowHandle;
 use std::sync::Arc;
 use winit::dpi::LogicalSize;
 use winit::event_loop::OwnedDisplayHandle;
@@ -227,6 +228,10 @@ impl Clipboard {
         surface: DndSurface,
         rectangles: Vec<DndDestinationRectangle>,
     ) {
+        // A destroyed surface has no handle left, and `window_clipboard` panics on that.
+        if surface.0.window_handle().is_err() {
+            return;
+        }
         match &self.state {
             State::Connected { clipboard, .. } => {
                 trace!(
@@ -405,6 +410,10 @@ impl crate::core::Clipboard for Clipboard {
         surface: DndSurface,
         rectangles: Vec<DndDestinationRectangle>,
     ) {
+        // A destroyed surface has no handle left, and `window_clipboard` panics on that.
+        if surface.0.window_handle().is_err() {
+            return;
+        }
         match &self.state {
             State::Connected { clipboard, .. } => {
                 trace!(
