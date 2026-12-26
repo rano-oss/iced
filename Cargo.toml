@@ -125,7 +125,7 @@ wayland = [
     "iced_widget/wayland",
     "iced_core/wayland",
 ]
-
+wayland_input_method = ["iced_winit/wayland_input_method", "wayland"]
 [dependencies]
 iced_devtools.workspace = true
 iced_devtools.optional = true
@@ -276,7 +276,7 @@ tiny-skia = { version = "0.11", default-features = false, features = [
     "std",
     "simd",
 ] }
-cctk = { git = "https://github.com/pop-os/cosmic-protocols", package = "cosmic-client-toolkit", rev = "c0cff4d" }
+cctk = { git = "https://github.com/pop-os/cosmic-protocols", package = "cosmic-client-toolkit" }
 softbuffer = { git = "https://github.com/pop-os/softbuffer", tag = "cosmic-4.0" }
 syntect = "5.2"
 tokio = "1.0"
@@ -294,6 +294,7 @@ wgpu = { version = "28.0", default-features = false, features = [
     "wgsl",
 ] }
 wayland-protocols = { version = "0.32.1", features = ["staging"] }
+wayland-protocols-experimental = { git = "https://github.com/rano-oss/wayland-rs.git", branch = "experimental/xx-im-preedit-start", features = ["client"] }
 wayland-client = { version = "0.31.5" }
 # web-time = "1.1"
 
